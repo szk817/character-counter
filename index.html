@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字数カウント | 無料で使える高速・高機能な文字数カウンター</title>
+  <meta name="description" content="文字数、改行あり・なし、空白あり・なし、単語数、文章数、段落数、400字詰め原稿用紙換算、読了時間をリアルタイム計測できる無料の文字数カウントサイトです。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://example.com/">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="文字数カウント">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="文字数カウント | 無料で使える高速・高機能な文字数カウンター">
+  <meta property="og:description" content="文章の文字数・単語数・段落数・読了時間をリアルタイムで計測。txtファイル読み込みやローカル保存にも対応。">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:site_name" content="文字数カウント">
+  <meta property="og:image" content="https://example.com/ogp.png">
+  <meta property="og:image:alt" content="文字数カウントサイトのプレビュー">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="文字数カウント | 無料で使える高速・高機能な文字数カウンター">
+  <meta name="twitter:description" content="文字数、単語数、文章数、読了時間をリアルタイム計測できる無料Webアプリ。">
+  <meta name="twitter:image" content="https://example.com/ogp.png">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="style.css" as="style">
+  <link rel="prefetch" href="./worker.js" as="script">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "文字数カウント",
+    "url": "https://example.com/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ja",
+    "description": "文字数、単語数、文章数、段落数、原稿用紙換算、読了時間をリアルタイム計測できる無料ツールです。",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "featureList": ["リアルタイム文字数カウント", "日本語文字数", "英数字カウント", "ひらがな数", "カタカナ数", "漢字数", "絵文字数", "URL数", "メールアドレス数", "電話番号数", "txtファイル読み込み", "ローカル保存", "ダークモード"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://example.com/"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "文字数とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "文章に含まれる文字の総数です。用途に応じて改行や空白を含む・含まない数を使い分けます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "改行は文字数に含まれますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "媒体や提出先で扱いが異なるため、本サイトでは改行あり・改行なしを分けて表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "空白は文字数に含まれますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "空白も1文字として扱う場合があります。本サイトでは空白あり・空白なしを両方確認できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "作文の文字数確認に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。作文の総文字数、段落数、400字詰め原稿用紙換算を確認できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "小説の文字数管理に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。章や本文の分量、読了時間、原稿用紙換算の確認に使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "レポートの文字数指定に対応できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "指定文字数との差を確認しやすいよう、複数の換算と空白除外の文字数を表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "履歴書の自己PRに使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。自己PRや志望動機の文字数調整に利用できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "note記事の読了時間を確認できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。読了時間とAI推定読了時間を表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "YouTube概要欄のURL数を確認できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。文章内のURL数をリアルタイムでカウントします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Instagramのキャプション確認に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。文字数、絵文字数、改行、記号数を確認できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "XやTwitter投稿前に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。短文投稿の文字数やURL数の確認に便利です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Threads投稿にも使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。会話調の投稿文の分量チェックに使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "TikTokの説明文にも使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。説明文の文字数、ハッシュタグや絵文字の量の確認に役立ちます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "原稿用紙換算の計算方法は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "文字数を400や800などの指定文字数で割り、端数を切り上げて計算します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "読了時間の計算方法は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "空白を除いた文字数を250文字/分と500文字/分の目安で割って表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スピーチ時間は計算できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。スピーチ時間と音読時間を文字数から推定します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "URL数だけ確認できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。URL数カウント用の専用ページも用意しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "メールアドレス数を確認できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。文章内のメールアドレス数を検出します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "日本語文字数を確認できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。ひらがな、カタカナ、漢字を含む日本語文字数を表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "絵文字数を確認できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。Unicodeの絵文字を検出して数を表示します。"
+      }
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "文字数カウント",
+    "url": "https://example.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://example.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "文字数カウント",
+    "url": "https://example.com/",
+    "logo": "https://example.com/icons/icon-512.svg"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="文字数カウント ホーム">
+      <span class="logo-mark" aria-hidden="true">文</span>
+      <span>文字数カウント</span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="ダークモードに切り替え" aria-pressed="false">
+      <span aria-hidden="true">☾</span>
+    </button>
+  </header>
+
+  <aside class="ad-slot ad-slot-header" aria-label="広告スペース ヘッダー">
+    <span>ヘッダー広告</span>
+  </aside>
+
+  <main id="top" class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="#top">ホーム</a></li>
+        <li aria-current="page">文字数カウント</li>
+      </ol>
+    </nav>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">Fast Japanese Character Counter</p>
+      <h1 id="pageTitle">無料で使える、上質な文字数カウントサイト。</h1>
+      <p class="lead">入力するだけで文字数・単語数・段落数・原稿用紙換算・読了時間を瞬時に計測。ブラウザ内で処理するため高速で安全です。</p>
+    </section>
+
+    <aside class="ad-slot ad-slot-article" aria-label="広告スペース 記事上">
+      <span>記事上広告</span>
+    </aside>
+
+    <aside class="ad-slot" aria-label="広告スペース 上部">
+      <span>広告スペース 1</span>
+    </aside>
+
+    <section class="editor-card glass" aria-labelledby="editorTitle">
+      <div class="section-heading">
+        <h2 id="editorTitle">テキスト入力</h2>
+        <label class="file-button" for="fileInput">txtを読み込む</label>
+        <input id="fileInput" class="visually-hidden" type="file" accept=".txt,text/plain">
+      </div>
+      <div id="dropZone" class="drop-zone">
+        <textarea id="textInput" spellcheck="true" placeholder="ここに文章を入力、またはtxtファイルをドラッグ&ドロップしてください。" aria-describedby="inputHelp"></textarea>
+      </div>
+      <p id="inputHelp" class="helper-text">入力内容は自動でこの端末に保存されます。外部サーバーには送信されません。</p>
+    </section>
+
+    <aside class="ad-slot" aria-label="広告スペース 中央">
+      <span>広告スペース 2</span>
+    </aside>
+
+    <section class="stats-grid" aria-label="カウント結果">
+      <article class="stat-card glass"><span>文字数</span><strong id="totalChars">0</strong></article>
+      <article class="stat-card glass"><span>改行あり</span><strong id="charsWithNewlines">0</strong></article>
+      <article class="stat-card glass"><span>改行なし</span><strong id="charsWithoutNewlines">0</strong></article>
+      <article class="stat-card glass"><span>空白あり</span><strong id="charsWithSpaces">0</strong></article>
+      <article class="stat-card glass"><span>空白なし</span><strong id="charsWithoutSpaces">0</strong></article>
+      <article class="stat-card glass"><span>単語数</span><strong id="wordCount">0</strong></article>
+      <article class="stat-card glass"><span>文章数</span><strong id="sentenceCount">0</strong></article>
+      <article class="stat-card glass"><span>段落数</span><strong id="paragraphCount">0</strong></article>
+      <article class="stat-card glass"><span>原稿用紙換算</span><strong id="manuscriptPages">0枚</strong></article>
+      <article class="stat-card glass"><span>日本語文字数</span><strong id="japaneseChars">0</strong></article>
+      <article class="stat-card glass"><span>英数字だけ</span><strong id="alphanumericChars">0</strong></article>
+      <article class="stat-card glass"><span>ひらがな数</span><strong id="hiraganaCount">0</strong></article>
+      <article class="stat-card glass"><span>カタカナ数</span><strong id="katakanaCount">0</strong></article>
+      <article class="stat-card glass"><span>漢字数</span><strong id="kanjiCount">0</strong></article>
+      <article class="stat-card glass"><span>絵文字数</span><strong id="emojiCount">0</strong></article>
+      <article class="stat-card glass"><span>URL数</span><strong id="urlCount">0</strong></article>
+      <article class="stat-card glass"><span>メールアドレス数</span><strong id="emailCount">0</strong></article>
+      <article class="stat-card glass"><span>電話番号数</span><strong id="phoneCount">0</strong></article>
+      <article class="stat-card glass"><span>半角文字</span><strong id="halfwidthChars">0</strong></article>
+      <article class="stat-card glass"><span>全角文字</span><strong id="fullwidthChars">0</strong></article>
+      <article class="stat-card glass"><span>数字のみ</span><strong id="digitCount">0</strong></article>
+      <article class="stat-card glass"><span>アルファベットのみ</span><strong id="alphabetCount">0</strong></article>
+      <article class="stat-card glass"><span>記号数</span><strong id="symbolCount">0</strong></article>
+      <article class="stat-card glass"><span>800字換算</span><strong id="manuscript800">0枚</strong></article>
+      <article class="stat-card glass"><span>1200字換算</span><strong id="manuscript1200">0枚</strong></article>
+      <article class="stat-card glass"><span>1600字換算</span><strong id="manuscript1600">0枚</strong></article>
+      <article class="stat-card glass"><span>2000字換算</span><strong id="manuscript2000">0枚</strong></article>
+      <article class="stat-card glass"><span>4000字換算</span><strong id="manuscript4000">0枚</strong></article>
+      <article class="stat-card glass"><span>8000字換算</span><strong id="manuscript8000">0枚</strong></article>
+      <article class="stat-card glass"><span>10000字換算</span><strong id="manuscript10000">0枚</strong></article>
+      <article class="stat-card glass wide"><span>読了時間</span><strong id="readingTime">0分 / 0分</strong><small>250文字/分・500文字/分</small></article>
+      <article class="stat-card glass wide"><span>音読時間</span><strong id="readAloudTime">0分</strong><small>約300文字/分</small></article>
+      <article class="stat-card glass wide"><span>スピーチ時間</span><strong id="speechTime">0分</strong><small>約350文字/分</small></article>
+      <article class="stat-card glass wide"><span>AI推定読了時間</span><strong id="aiReadingTime">0分</strong><small>文章量と段落数から推定</small></article>
+    </section>
+
+    <aside class="ad-slot ad-slot-result" aria-label="広告スペース 結果一覧中央">
+      <span>結果一覧中央広告</span>
+    </aside>
+
+    <div class="actions" aria-label="操作">
+      <button id="copyButton" class="primary-button" type="button">コピー</button>
+      <button id="undoButton" class="secondary-button" type="button">Undo</button>
+      <button id="redoButton" class="secondary-button" type="button">Redo</button>
+      <button id="resetButton" class="secondary-button" type="button">クリア</button>
+      <button id="installButton" class="secondary-button hidden" type="button">アプリを追加</button>
+      <span id="statusMessage" class="status" role="status" aria-live="polite"></span>
+    </div>
+
+    <aside class="ad-slot" aria-label="広告スペース 下部">
+      <span>広告スペース 3</span>
+    </aside>
+
+
+    <section class="history-section glass" aria-labelledby="historyTitle">
+      <div class="section-heading">
+        <h2 id="historyTitle">入力履歴</h2>
+        <button id="clearHistoryButton" class="secondary-button" type="button">履歴を削除</button>
+      </div>
+      <p class="helper-text">直近5件をこの端末に保存します。履歴ボタンを押すと入力欄へ復元できます。</p>
+      <div id="historyList" class="history-list" aria-live="polite"></div>
+    </section>
+
+    <section class="content-section" aria-labelledby="socialTitle">
+      <p class="eyebrow">SNS Quick Guide</p>
+      <h2 id="socialTitle">SNS文字数早見表</h2>
+      <p class="lead compact">各サービスの文字数は仕様変更される場合があります。ここでは投稿前チェックに使いやすい目安として掲載しています。</p>
+      <div class="table-wrap glass">
+        <table>
+          <caption>SNS・投稿サービス別の文字数目安</caption>
+          <thead><tr><th scope="col">サービス</th><th scope="col">目安</th><th scope="col">確認ポイント</th></tr></thead>
+          <tbody>
+            <tr><td>X（旧Twitter）</td><td>280文字目安</td><td>短文・URL・絵文字の確認に便利</td></tr>
+            <tr><td>Instagram</td><td>2,200文字目安</td><td>キャプションとハッシュタグを整理</td></tr>
+            <tr><td>Threads</td><td>500文字目安</td><td>会話調の読みやすさを確認</td></tr>
+            <tr><td>TikTok</td><td>2,200文字目安</td><td>動画説明と検索語句を調整</td></tr>
+            <tr><td>YouTubeタイトル</td><td>100文字目安</td><td>冒頭に重要語を置く</td></tr>
+            <tr><td>YouTube概要欄</td><td>5,000文字目安</td><td>URL数と説明量を確認</td></tr>
+            <tr><td>note</td><td>読了時間重視</td><td>長文記事の負担感を確認</td></tr>
+            <tr><td>LINE</td><td>短文推奨</td><td>改行と読みやすさを確認</td></tr>
+            <tr><td>Facebook</td><td>長文対応</td><td>冒頭文の訴求を確認</td></tr>
+            <tr><td>Discord</td><td>投稿先で変動</td><td>コードやURLの量を確認</td></tr>
+            <tr><td>Slack</td><td>読みやすさ重視</td><td>業務文の長さを確認</td></tr>
+            <tr><td>GitHub</td><td>Markdown重視</td><td>IssueやPR説明の分量を確認</td></tr>
+            <tr><td>Qiita</td><td>技術記事向け</td><td>見出しと段落数を確認</td></tr>
+            <tr><td>Zenn</td><td>技術記事向け</td><td>読了時間と構成を確認</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="paperTitle">
+      <p class="eyebrow">Manuscript Paper</p>
+      <h2 id="paperTitle">原稿用紙換算の目安</h2>
+      <p>原稿用紙換算は「文字数 ÷ 指定文字数」を切り上げて計算します。400字詰め、800字、1200字、1600字、2000字、4000字、8000字、10000字の各換算を同時に確認できます。</p>
+    </section>
+
+    <section class="content-section" aria-labelledby="linksTitle">
+      <p class="eyebrow">Internal Links</p>
+      <h2 id="linksTitle">目的別文字数カウント</h2>
+      <div class="link-grid">
+        <a href="./genkouyoushi/">原稿用紙換算</a><a href="./twitter/">Twitter文字数</a><a href="./x/">X文字数</a><a href="./instagram/">Instagram文字数</a>
+        <a href="./threads/">Threads文字数</a><a href="./youtube/">YouTube文字数</a><a href="./note/">note文字数</a><a href="./report/">レポート文字数</a>
+        <a href="./sakubun/">作文文字数</a><a href="./novel/">小説文字数</a><a href="./reading-time/">読了時間</a><a href="./speech-time/">スピーチ時間</a>
+        <a href="./url-counter/">URL数カウント</a><a href="./email-counter/">メール数カウント</a><a href="./emoji-counter/">絵文字数カウント</a>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot-faq" aria-label="広告スペース FAQ前">
+      <span>FAQ前広告</span>
+    </aside>
+
+    <section class="faq-section" aria-labelledby="faqTitle">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faqTitle">文字数カウントのよくある質問</h2>
+      <div class="faq-grid">
+        <article class="faq-card glass"><h3>文字数とは何ですか？</h3><p>文章に含まれる文字の総数です。用途に応じて改行や空白を含む・含まない数を使い分けます。</p></article>
+        <article class="faq-card glass"><h3>改行は文字数に含まれますか？</h3><p>媒体や提出先で扱いが異なるため、本サイトでは改行あり・改行なしを分けて表示します。</p></article>
+        <article class="faq-card glass"><h3>空白は文字数に含まれますか？</h3><p>空白も1文字として扱う場合があります。本サイトでは空白あり・空白なしを両方確認できます。</p></article>
+        <article class="faq-card glass"><h3>作文の文字数確認に使えますか？</h3><p>はい。作文の総文字数、段落数、400字詰め原稿用紙換算を確認できます。</p></article>
+        <article class="faq-card glass"><h3>小説の文字数管理に使えますか？</h3><p>はい。章や本文の分量、読了時間、原稿用紙換算の確認に使えます。</p></article>
+        <article class="faq-card glass"><h3>レポートの文字数指定に対応できますか？</h3><p>指定文字数との差を確認しやすいよう、複数の換算と空白除外の文字数を表示します。</p></article>
+        <article class="faq-card glass"><h3>履歴書の自己PRに使えますか？</h3><p>はい。自己PRや志望動機の文字数調整に利用できます。</p></article>
+        <article class="faq-card glass"><h3>note記事の読了時間を確認できますか？</h3><p>はい。読了時間とAI推定読了時間を表示します。</p></article>
+        <article class="faq-card glass"><h3>YouTube概要欄のURL数を確認できますか？</h3><p>はい。文章内のURL数をリアルタイムでカウントします。</p></article>
+        <article class="faq-card glass"><h3>Instagramのキャプション確認に使えますか？</h3><p>はい。文字数、絵文字数、改行、記号数を確認できます。</p></article>
+        <article class="faq-card glass"><h3>XやTwitter投稿前に使えますか？</h3><p>はい。短文投稿の文字数やURL数の確認に便利です。</p></article>
+        <article class="faq-card glass"><h3>Threads投稿にも使えますか？</h3><p>はい。会話調の投稿文の分量チェックに使えます。</p></article>
+        <article class="faq-card glass"><h3>TikTokの説明文にも使えますか？</h3><p>はい。説明文の文字数、ハッシュタグや絵文字の量の確認に役立ちます。</p></article>
+        <article class="faq-card glass"><h3>原稿用紙換算の計算方法は？</h3><p>文字数を400や800などの指定文字数で割り、端数を切り上げて計算します。</p></article>
+        <article class="faq-card glass"><h3>読了時間の計算方法は？</h3><p>空白を除いた文字数を250文字/分と500文字/分の目安で割って表示します。</p></article>
+        <article class="faq-card glass"><h3>スピーチ時間は計算できますか？</h3><p>はい。スピーチ時間と音読時間を文字数から推定します。</p></article>
+        <article class="faq-card glass"><h3>URL数だけ確認できますか？</h3><p>はい。URL数カウント用の専用ページも用意しています。</p></article>
+        <article class="faq-card glass"><h3>メールアドレス数を確認できますか？</h3><p>はい。文章内のメールアドレス数を検出します。</p></article>
+        <article class="faq-card glass"><h3>日本語文字数を確認できますか？</h3><p>はい。ひらがな、カタカナ、漢字を含む日本語文字数を表示します。</p></article>
+        <article class="faq-card glass"><h3>絵文字数を確認できますか？</h3><p>はい。Unicodeの絵文字を検出して数を表示します。</p></article>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="ad-slot ad-slot-footer" aria-label="広告スペース フッター">
+    <span>フッター広告</span>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <p>© 2026 文字数カウント. 高速・安全・無料の文章分析ツール。</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
